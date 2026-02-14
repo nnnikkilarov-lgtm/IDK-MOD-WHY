@@ -1,0 +1,14 @@
+{
+	"geode": "2.10.4",
+	"gd": {
+		"android": "2.2074"
+	},
+	"version": "v1.0.0",
+	"id": "yourname.autodeco_ai",
+	"name": "Auto Deco AI",
+	"developer": "AI Builder",
+	"description": "Авто-декоратор для Android 64-bit. Выдели блоки и нажми кнопку.",
+	"api": {
+		"android": "30"
+	}
+}

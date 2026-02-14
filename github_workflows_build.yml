@@ -1,0 +1,33 @@
+name: Build Android Mod
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+        - name: Android
+          id: android
+          target: android64
+
+    name: Build ${{ matrix.config.name }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Geode Mod
+        uses: geode-sdk/build-modern-geode-mod@main
+        with:
+          sdk: v2.10.4
+          platform: ${{ matrix.config.target }}
+          combine: true
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.config.id }}-mod
+          path: "**/*.geode"
